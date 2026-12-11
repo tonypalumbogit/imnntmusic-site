@@ -1,0 +1,117 @@
+/* IMNNT — Noir theme. Loaded last: overrides colors, type and decoration only. */
+:root{
+  --bg:#0b0d10;
+  --bg-alt:#0f1317;
+  --panel:#12171c;
+  --panel-2:#161c22;
+  --border:#232b33;
+  --border-bright:#3a4651;
+  --text:#ecebe6;
+  --silver:#b3bbc3;
+  --dim:#7d8792;
+  --cyan:#8fb2cf;          /* steel blue (was neon cyan) */
+  --cyan-bright:#c7d9e8;
+  --cyan-soft:rgba(143,178,207,.08);
+  --amber:#d4a159;         /* single warm light */
+  --mono:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;
+  --body:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;
+  --display:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;
+}
+html,body{background:var(--bg)!important}
+body{font-family:var(--body)!important;color:var(--text)}
+::selection{background:var(--cyan);color:#0b0d10}
+
+/* Kill neon: glows, grids, gradients */
+*,*:before,*:after{text-shadow:none!important}
+.hero:after,.eq{display:none!important}
+.hero:before{opacity:.18!important;filter:grayscale(1)}
+.hero{
+  background:
+    radial-gradient(ellipse 55% 60% at 18% 30%,rgba(212,161,89,.10),transparent 60%),
+    radial-gradient(ellipse 70% 80% at 85% 70%,rgba(110,140,168,.16),transparent 65%),
+    var(--bg)!important;
+}
+section,#shop.shop-preview-final{background:transparent!important}
+section:nth-of-type(even){background:var(--bg-alt)!important}
+section{border-color:var(--border)!important}
+.eyebrow:before{background:var(--cyan)!important;box-shadow:none!important;height:1px}
+
+/* Type */
+h1,h2,h3,.release-callout-title,.stat-value,.rank{
+  font-family:var(--display)!important;
+  font-stretch:78%;
+  font-weight:800!important;
+  letter-spacing:-.01em!important;
+  text-transform:uppercase;
+}
+h2{font-size:clamp(40px,6vw,84px)!important;line-height:.92!important}
+.eyebrow,.kicker,.mix-no,.hero-loc,.chart-badge,.stat-label,.tag,.release-callout-kicker,.release-callout-action,.text-link,.proof-note{
+  font-family:var(--mono)!important;letter-spacing:.16em!important
+}
+.hero-tag{font-family:var(--mono)!important;color:var(--silver)!important}
+.hero-tag strong,.feel-bass-line{font-family:var(--display)!important;font-stretch:78%;font-weight:800!important;letter-spacing:.02em!important;color:var(--text)!important}
+.lead,p{color:var(--silver)}
+
+/* Logo: chrome, not neon */
+.hero-logo img,header img{
+  filter:grayscale(1) contrast(1.15) brightness(1.05)!important;
+  mix-blend-mode:lighten!important;
+}
+
+/* Accent usage */
+.stat-value,.rank{color:var(--text)!important}
+.stat{border-color:var(--border)!important}
+a.text-link,.text-link{color:var(--cyan-bright)!important;border-color:var(--cyan)!important}
+
+/* Buttons: flat, square, no chamfers */
+.btn,.btn-primary,.btn-ghost,a[class*="btn"]{
+  clip-path:none!important;border-radius:0!important;box-shadow:none!important;
+  font-family:var(--mono)!important;letter-spacing:.18em!important;
+}
+.btn-primary{background:var(--text)!important;color:#0b0d10!important;border:1px solid var(--text)!important}
+.btn-primary:hover{background:var(--cyan-bright)!important;border-color:var(--cyan-bright)!important}
+.btn-ghost{background:transparent!important;color:var(--text)!important;border:1px solid var(--border-bright)!important}
+.btn-ghost:hover{border-color:var(--text)!important}
+
+/* Release banner: warm light */
+.release-callout{
+  border:1px solid rgba(212,161,89,.45)!important;
+  background:linear-gradient(90deg,rgba(212,161,89,.12),rgba(212,161,89,.02) 60%,transparent)!important;
+}
+.release-callout-kicker,.release-callout-action{color:var(--amber)!important}
+.chart-badge{background:var(--amber)!important;color:#0b0d10!important;border:0!important}
+
+/* Cards and panels */
+.mix-card,.info-card,.stat,#shop .shop-final-card,.proof-frame{
+  background:var(--panel)!important;border:1px solid var(--border)!important;box-shadow:none!important
+}
+#shop .shop-final-image{background:#e9e7e2!important;border-bottom:1px solid var(--border)!important}
+#shop .shop-final-copy p{color:var(--dim)!important}
+.tag{border-color:var(--border-bright)!important;color:var(--silver)!important;background:transparent!important}
+
+/* Header */
+header,header.scrolled{background:rgba(11,13,16,.88)!important;border-color:var(--border)!important;backdrop-filter:blur(10px)}
+header a{font-family:var(--mono)!important;letter-spacing:.16em!important}
+header a[class*="active"],header .active,nav a.shop,nav a[href="#shop"]{border-color:var(--cyan)!important;color:var(--cyan-bright)!important;box-shadow:none!important}
+
+/* Hero paragraph: readable body type */
+.hero p:not(.hero-tag){font-family:var(--body)!important;font-weight:400!important;font-stretch:100%;letter-spacing:0!important;color:var(--silver)!important;line-height:1.55!important}
+.merch-feature-visual{border:1px solid var(--border)!important;box-shadow:none!important}
+.hero-tag .feel-bass-sub{display:block;margin-top:14px;font-family:var(--body)!important;font-weight:400!important;font-stretch:100%;letter-spacing:0!important;text-transform:none!important;color:var(--silver)!important;font-size:17px!important;line-height:1.6!important}
+
+/* ===== Type: clean, light grotesk with wide spacing (KREAM-style) ===== */
+h1,h2,h3,.release-callout-title,.stat-value,.rank{
+  font-weight:500!important;font-stretch:100%!important;letter-spacing:.05em!important;text-transform:uppercase
+}
+h2{font-size:clamp(30px,4.2vw,56px)!important;line-height:1.08!important}
+h3{letter-spacing:.06em!important}
+.stat-value,.rank{font-weight:400!important;letter-spacing:.02em!important}
+.eyebrow,.kicker,.mix-no,.hero-loc,.chart-badge,.stat-label,.tag,.release-callout-kicker,.release-callout-action,.text-link,.proof-note,
+.btn,.btn-primary,.btn-ghost,a[class*="btn"],header a{
+  font-weight:600!important;font-size:11.5px!important;letter-spacing:.18em!important;text-transform:uppercase
+}
+.btn,.btn-primary,.btn-ghost,a[class*="btn"]{font-size:12px!important;padding-left:26px!important;padding-right:26px!important}
+.hero-tag{font-family:var(--body)!important;font-weight:400!important;letter-spacing:.14em!important;text-transform:uppercase;font-size:13px!important}
+.hero-tag strong,.feel-bass-line{font-weight:500!important;font-stretch:100%!important;letter-spacing:.2em!important;font-size:14px!important}
+.release-callout-title{font-size:20px!important;letter-spacing:.08em!important}
+p,.lead{font-weight:400;letter-spacing:.01em}
