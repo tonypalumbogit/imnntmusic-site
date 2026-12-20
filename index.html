@@ -138,7 +138,13 @@
 .nr-actions{display:flex;flex-direction:column;gap:10px;margin-top:18px}
 .nr-actions .btn{width:100%}
 .nr-meta{margin-top:16px;font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim)}
-@media (max-width:900px){.nr-grid{grid-template-columns:1fr}}
+.pp-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:center}
+.pp-image{display:block;border:1px solid var(--border)}
+.pp-image img{display:block;width:100%;height:auto}
+.pp-copy p{color:var(--dim);font-size:16px;line-height:1.7;max-width:42ch}
+.pp-actions{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.pp-actions .btn{width:100%}
+@media (max-width:900px){.nr-grid,.pp-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -220,17 +226,18 @@
 </section>
 
 <section class="press-photos" id="photos">
-  <div class="wrap">
-    <div class="section-head">
-      <div><div class="eyebrow">Press Photos</div><h2>The look.</h2></div>
-      <p>New 2026 press photos. Tap a photo to open it full size, or grab the full set on the EPK page.</p>
+  <div class="wrap pp-grid">
+    <a class="pp-image" href="epk.html#press-photos"><img src="assets/press/IMNNT-press-amber-profile-web.jpg" srcset="assets/press/IMNNT-press-amber-profile-web.jpg 1100w, assets/press/IMNNT-press-amber-profile.jpg 3000w" sizes="(max-width:900px) 100vw, 60vw" alt="IMNNT in profile with white sunglasses and amber backlight" width="1100" height="733" loading="lazy"></a>
+    <div class="pp-copy">
+      <div class="eyebrow">Press Photos</div>
+      <h2>Press &amp; media.</h2>
+      <p>Hi-res press photos and the full IMNNT press kit are on the EPK page for promoters and media.</p>
+      <div class="pp-actions">
+        <a class="btn btn-primary" href="epk.html#press-photos">Press photos →</a>
+        <a class="btn btn-ghost" href="assets/press/IMNNT-press-photos.zip" download>Download all photos (ZIP) ↓</a>
+        <a class="btn btn-ghost" href="assets/IMNNT-EPK-2026.pdf" download="IMNNT-EPK-2026.pdf">Download EPK PDF ↓</a>
+      </div>
     </div>
-    <div class="photo-grid">
-      <a class="photo photo-tall" href="assets/press/imnnt-press-01.jpg" target="_blank" rel="noopener"><img src="assets/press/imnnt-press-01-thumb.jpg" alt="IMNNT portrait in profile under green light" width="800" height="1200" loading="lazy"></a>
-      <a class="photo" href="assets/press/imnnt-press-02.jpg" target="_blank" rel="noopener"><img src="assets/press/imnnt-press-02-thumb.jpg" alt="IMNNT portrait with smoke and warm backlight" width="1000" height="667" loading="lazy"></a>
-      <a class="photo" href="assets/press/imnnt-press-03.jpg" target="_blank" rel="noopener"><img src="assets/press/imnnt-press-03-thumb.jpg" alt="IMNNT in profile with white sunglasses and orange backlight" width="1000" height="667" loading="lazy"></a>
-    </div>
-    <div class="photo-actions"><a class="btn btn-ghost" href="epk.html#photos">Press photo downloads →</a></div>
   </div>
 </section>
 
